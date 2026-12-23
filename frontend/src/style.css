@@ -1,0 +1,9 @@
+:root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+body { margin: 0; border-top: 12px solid #e3a21a; }
+main { max-width: 22rem; margin: 12vh auto; padding: 0 1.5rem; }
+form, label { display: grid; gap: .35rem; }
+form { gap: 1rem; }
+input, button { font: inherit; padding: .65rem .75rem; border-radius: 3px; border: 1px solid #888; }
+button { background: #1f5f8b; border-color: #1f5f8b; color: #fff; cursor: pointer; }
+button.link { background: none; border: 0; color: inherit; text-decoration: underline; padding: 1rem 0; }
+[role=alert] { border-left: 4px solid #c0392b; padding-left: .75rem; }
