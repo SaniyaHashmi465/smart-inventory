@@ -7,3 +7,12 @@ input, button { font: inherit; padding: .65rem .75rem; border-radius: 3px; borde
 button { background: #1f5f8b; border-color: #1f5f8b; color: #fff; cursor: pointer; }
 button.link { background: none; border: 0; color: inherit; text-decoration: underline; padding: 1rem 0; }
 [role=alert] { border-left: 4px solid #c0392b; padding-left: .75rem; }
+main.wide { max-width: 64rem; margin-top: 2rem; }
+nav { display: flex; gap: .5rem; margin-bottom: 1.5rem; }
+nav [aria-current=true] { outline: 3px solid #e3a21a; }
+.row { display: flex; flex-wrap: wrap; align-items: end; margin-bottom: 1rem; }
+select { font: inherit; padding: .65rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th, td { text-align: left; padding: .5rem; border-bottom: 1px solid #8886; }
+td button { margin-right: .25rem; padding: .3rem .6rem; }

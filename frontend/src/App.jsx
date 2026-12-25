@@ -6,7 +6,7 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
-
+  const [tab, setTab] = useState('Products')
   return (
     <>
       <section id="center">

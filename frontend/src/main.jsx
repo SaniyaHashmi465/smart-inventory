@@ -1,11 +1,20 @@
 import { StrictMode, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { restore, signIn, signOut } from './api'
+import Products from './Products'
+import Records from './Records'
 import './style.css'
+
+const supplierFields = [
+  { name: 'name', label: 'Name', required: true, max: 150 },
+  { name: 'email', label: 'Email', type: 'email', max: 150 },
+]
+const categoryFields = [{ name: 'name', label: 'Name', required: true, max: 100 }]
 
 function App() {
   const [session, setSession] = useState()
   const [mode, setMode] = useState('login')
+  const [tab, setTab] = useState('Products')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
@@ -29,12 +38,20 @@ function App() {
   }
 
   if (session === undefined) return <main><p>Loading…</p></main>
+
   if (session) return (
-    <main>
+    <main className="wide">
       <h1>Stockroom</h1>
-      <p>Signed in as {session.name} ({session.role.toLowerCase()}).</p>
+      <p>{session.name} ({session.role.toLowerCase()}) <button onClick={leave}>Sign out</button></p>
+      <nav>
+        {['Products', 'Suppliers', 'Categories'].map((t) => (
+          <button key={t} aria-current={t === tab} onClick={() => setTab(t)}>{t}</button>
+        ))}
+      </nav>
       {error && <p role="alert">{error}</p>}
-      <button onClick={leave}>Sign out</button>
+      {tab === 'Products' && <Products role={session.role} />}
+      {tab === 'Suppliers' && <Records key={tab} path="suppliers" fields={supplierFields} role={session.role} />}
+      {tab === 'Categories' && <Records key={tab} path="categories" fields={categoryFields} role={session.role} />}
     </main>
   )
 
