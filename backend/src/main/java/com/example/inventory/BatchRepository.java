@@ -8,4 +8,5 @@ public interface BatchRepository extends JpaRepository<Batch, Long> {
 
     @EntityGraph(attributePaths = "product")
     List<Batch> findAllByOrderByIdDesc();
+    java.util.Optional<Batch> findByProductIdAndBatchNumber(Long productId, String batchNumber);
 }
