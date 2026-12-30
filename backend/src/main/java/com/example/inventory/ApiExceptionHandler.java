@@ -41,4 +41,9 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail integrity() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Record conflicts with existing data");
     }
+
+        @ExceptionHandler(org.springframework.dao.OptimisticLockingFailureException.class)
+    ProblemDetail stale() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Stock changed. Refresh and try again.");
+    }
 }

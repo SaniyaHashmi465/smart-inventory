@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { restore, signIn, signOut } from './api'
 import Products from './Products'
 import Records from './Records'
+import Stock from './Stock'
 import './style.css'
 
 const supplierFields = [
@@ -44,7 +45,7 @@ function App() {
       <h1>Stockroom</h1>
       <p>{session.name} ({session.role.toLowerCase()}) <button onClick={leave}>Sign out</button></p>
       <nav>
-        {['Products', 'Suppliers', 'Categories'].map((t) => (
+        {['Products', 'Suppliers', 'Categories', 'Stock'].map((t) => (
           <button key={t} aria-current={t === tab} onClick={() => setTab(t)}>{t}</button>
         ))}
       </nav>
@@ -52,6 +53,7 @@ function App() {
       {tab === 'Products' && <Products role={session.role} />}
       {tab === 'Suppliers' && <Records key={tab} path="suppliers" fields={supplierFields} role={session.role} />}
       {tab === 'Categories' && <Records key={tab} path="categories" fields={categoryFields} role={session.role} />}
+      {tab === 'Stock' && <Stock role={session.role} />}
     </main>
   )
 
