@@ -5,6 +5,7 @@ import Products from './Products'
 import Records from './Records'
 import Stock from './Stock'
 import Purchases from './Purchases'
+import Sales from './Sales'
 import './style.css'
 
 const supplierFields = [
@@ -46,7 +47,7 @@ function App() {
       <h1>Stockroom</h1>
       <p>{session.name} ({session.role.toLowerCase()}) <button onClick={leave}>Sign out</button></p>
       <nav>
-        {['Products', 'Suppliers', 'Categories', 'Stock', 'Purchases'].map((t) => (
+        {['Products', 'Suppliers', 'Categories', 'Stock', 'Purchases', 'Sales'].map((t) => (
           <button key={t} aria-current={t === tab} onClick={() => setTab(t)}>{t}</button>
         ))}
       </nav>
@@ -56,6 +57,7 @@ function App() {
       {tab === 'Categories' && <Records key={tab} path="categories" fields={categoryFields} role={session.role} />}
       {tab === 'Stock' && <Stock role={session.role} />}
       {tab === 'Purchases' && <Purchases role={session.role} />}
+      {tab === 'Sales' && <Sales role={session.role} />}
     </main>
   )
 

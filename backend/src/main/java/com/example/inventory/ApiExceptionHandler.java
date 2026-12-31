@@ -46,4 +46,9 @@ public class ApiExceptionHandler extends ResponseEntityExceptionHandler {
     ProblemDetail stale() {
         return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Stock changed. Refresh and try again.");
     }
+
+        @ExceptionHandler(org.springframework.dao.PessimisticLockingFailureException.class)
+    ProblemDetail busy() {
+        return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, "Stock is busy. Try again.");
+    }
 }
